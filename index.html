@@ -129,22 +129,16 @@ var CONFIG = {
 document.querySelectorAll('a[data-ev]').forEach(function(a){
   var ev=a.dataset.ev, url=CONFIG.links[ev];
   var ready = url && url.indexOf("SEU_")<0;
-  if(!ready){ a.style.display="none"; return; }   // oculta botão sem link definido
-  a.href=url;
-  if(/^https?:/.test(url)){ a.target="_blank"; a.rel="noopener"; }
-  a.addEventListener('click', function(){
-    try{ if(window.fbq) fbq('trackCustom', ev); }catch(e){}
-    try{ if(window.gtag) gtag('event', ev); }catch(e){}
-  });
-});
-/* esconde rótulo de seção que ficou sem nenhum botão visível */
-document.querySelectorAll('.lbl').forEach(function(l){
-  var vis=false, n=l.nextElementSibling;
-  while(n && !n.classList.contains('lbl')){
-    if(n.classList.contains('btn') && n.style.display!=="none"){ vis=true; break; }
-    n=n.nextElementSibling;
+  if(ready){
+    a.href=url;
+    if(/^https?:/.test(url)){ a.target="_blank"; a.rel="noopener"; }
+    a.addEventListener('click', function(){
+      try{ if(window.fbq) fbq('trackCustom', ev); }catch(e){}
+      try{ if(window.gtag) gtag('event', ev); }catch(e){}
+    });
+  } else {
+    a.href="#";  // botão visível, sem destino até o link real ser definido
   }
-  if(!vis) l.style.display="none";
 });
 </script>
 </body>
