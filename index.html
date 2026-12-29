@@ -43,9 +43,12 @@ body{min-height:100svh;background:var(--bg);color:var(--txt);display:flex;justif
 .lbl::before{content:"";width:15px;height:2px;background:var(--gold);border-radius:2px}
 .btn{width:100%;display:flex;align-items:center;gap:14px;padding:16px 17px;border-radius:15px;background:var(--card);
   border:1px solid var(--line);color:var(--txt);text-decoration:none;margin-bottom:12px;
-  transition:transform .12s,border-color .2s,background .2s}
+  transition:transform .12s,border-color .2s,background .2s,box-shadow .2s,filter .2s}
 .btn:active{transform:scale(.978)}
-@media(hover:hover){.btn:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}}
+@media(hover:hover){
+  .btn:not(.hero):hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+  .hero:hover{filter:brightness(1.06);box-shadow:0 22px 46px -12px rgba(232,178,58,.72),inset 0 1px 0 rgba(255,255,255,.55);transform:translateY(-1px)}
+}
 .btn .ic{width:44px;height:44px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center}
 .btn .ic svg{width:24px;height:24px;display:block}
 .btn .tx{display:flex;flex-direction:column;min-width:0;line-height:1.25;text-align:left}
